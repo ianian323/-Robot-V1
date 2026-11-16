@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>客服助理 Robot</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+<main>
+  <header><div><h1>客服助理 Robot</h1><p id="mode"></p></div><button id="logout" hidden>登出</button></header>
+  <p id="status" role="status" tabindex="-1"></p>
+  <section id="login-panel">
+    <h2>管理後台登入</h2>
+    <form id="login">
+      <label id="password-label">後台密碼<input type="password" name="password" autocomplete="current-password" required></label>
+      <button type="submit">進入後台</button>
+    </form>
+  </section>
+  <div id="workspace" hidden>
+    <nav aria-label="後台功能"><a href="#bindings">使用者</a><a href="#announcements">出貨公告</a><a href="#reports">雙週報</a><a href="#alerts">異動提醒</a><a id="demo-link" href="#demo-panel" hidden>指令試跑</a></nav>
+    <section id="demo-panel" hidden>
+      <h2>指令試跑</h2>
+      <form id="try-bot">
+        <label>測試身分<select name="id">
+          <option value="DEMO-STAFF">客服小安</option><option value="DEMO-MANAGER">示範主管</option>
+          <option value="DEMO-USER">一般同事</option><option value="DEMO-UNBOUND">未綁定</option>
+        </select></label>
+        <label>指令<input name="text" value="我的案件" required></label>
+        <button type="submit">送出</button>
+      </form>
+      <pre id="bot-result" aria-live="polite"> </pre>
+    </section>
+    <div class="grid">
+      <section id="bindings">
+        <h2>使用者綁定</h2>
+        <form id="user">
+          <label>LINE ID<input name="id" required></label>
+          <label>工單來源上的人員名稱<input name="name" required maxlength="80"></label>
+          <label>角色<select name="role"><option value="user">一般同事</option><option value="staff">客服</option><option value="supervisor">主管</option><option value="admin">管理員</option></select></label>
+          <label class="check"><input name="active" type="checkbox" checked>啟用帳號</label>
+          <label class="check"><input name="notify" type="checkbox">接收工單異動推播</label>
+          <div class="actions"><button type="submit">儲存綁定</button><button type="button" id="remove-user" class="secondary">移除綁定</button></div>
+        </form>
+        <ul id="users" class="list"></ul>
+      </section>
+      <section id="announcements">
+        <h2>出貨公告</h2>
+        <form id="announcement">
+          <label>回報日期<input type="date" name="date" required></label>
+          <label>公告內容，每行一個進度<textarea name="body" rows="6" maxlength="18000" required placeholder="1105 示範家紡｜分批出貨中"></textarea></label>
+          <div class="actions"><button type="submit" value="draft">儲存草稿</button><button type="submit" class="secondary" value="publish">發布公告</button></div>
+        </form>
+        <div id="published"></div>
+        <details><summary>發布歷史</summary><ul id="history" class="list"></ul></details>
+      </section>
+      <section id="reports">
+        <h2>雙週報與人工補充</h2>
+        <form id="report">
+          <label>工單人員名稱，空白查全體<input name="name" maxlength="80"></label>
+          <div class="actions"><label>起日<input type="date" name="start" required></label><label>迄日<input type="date" name="end" required></label></div>
+          <button type="submit">查詢</button>
+          <pre id="report-result" aria-live="polite"> </pre>
+          <label>工作重點<textarea name="field0" rows="2" maxlength="300"></textarea></label>
+          <label>卡關對象<textarea name="field1" rows="2" maxlength="300"></textarea></label>
+          <label>卡關說明<textarea name="field2" rows="2" maxlength="300"></textarea></label>
+          <label>後續追蹤<textarea name="field3" rows="2" maxlength="300"></textarea></label>
+          <button type="button" class="secondary" id="save-manual">儲存人工補充</button>
+        </form>
+      </section>
+      <section id="alerts">
+        <h2>工單異動提醒</h2>
+        <p>第一次檢查會建立比對基準。之後有新增、狀態、人員或更新時間變化時，會列入推播。</p>
+        <button id="check-alerts">檢查異動</button>
+        <p id="alert-result" aria-live="polite"></p>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

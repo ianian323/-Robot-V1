@@ -1,0 +1,13 @@
+{
+  "cases": [
+    {"type":"general","id":"DEMO-001","assignee":"客服小安","status":"待回覆","createdAt":"2026-11-05","updatedAt":"2026-11-09","activityDates":["2026-11-09"],"issue":"進度詢問","session":"1105 示範家紡"},
+    {"type":"general","id":"DEMO-002","assignee":"客服小安","status":"已結案","createdAt":"2026-11-10","updatedAt":"2026-11-12","closedAt":"2026-11-12","issue":"退換貨","session":"1105 示範家紡"},
+    {"type":"incident","id":"DEMO-003","assignee":"客服小安","status":"待補寄","createdAt":"2026-10-25","updatedAt":"2026-11-08","activityDates":["2026-11-08"],"issue":"缺件","session":"1025 示範文具"},
+    {"type":"general","id":"DEMO-004","assignee":"客服小林","status":"處理中","createdAt":"2026-11-09","updatedAt":"2026-11-10","issue":"進度詢問","session":"1105 示範家紡"},
+    {"type":"incident","id":"DEMO-005","assignee":"客服小林","status":"已結案","createdAt":"2026-11-07","updatedAt":"2026-11-08","closedAt":"2026-11-08","issue":"退換貨","session":"1105 示範家紡"}
+  ],
+  "shipments": [
+    {"session":"1105 示範家紡","status":"分批出貨中","updatedAt":"2026-11-12"},
+    {"session":"1025 示範文具","status":"已出貨","updatedAt":"2026-11-06"}
+  ]
+}

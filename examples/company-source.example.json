@@ -1,0 +1,9 @@
+{
+  "kind": "file",
+  "path": "./examples/source.json",
+  "fields": {},
+  "typeMap": {
+    "一般工單": "general",
+    "問題事件": "incident"
+  }
+}
